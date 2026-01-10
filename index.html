@@ -36,7 +36,7 @@ body { font-family: Arial; background: #e9ecef; color: #333; line-height: 1.5; m
   height: auto;
   animation: logoPulse 1.5s ease-in-out infinite alternate;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-  border-radius: 20px; /* تعديل: جعل حواف الصورة ناعمة وجميلة وهادئة بدلاً من الحادة */
+  border-radius: 20px;
 }
 
 @keyframes logoPulse {
@@ -150,13 +150,17 @@ h1 { font-size: 1.8rem; margin-bottom: 5px; }
 .category { background: linear-gradient(90deg, #ff6600, #ff9900); color: white; padding: 8px 15px; border-radius: 20px; text-align: center; font-weight: bold; font-size: 0.9rem; cursor: pointer; transition: transform 0.2s; }
 .category:hover, .category.active { transform: translateY(-2px); background: linear-gradient(90deg, #ff9900, #ff6600); }
 
+/* تحسين كروت المنتجات العادية */
 .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0; }
 .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; position: relative; }
 .card:hover { transform: translateY(-5px); }
 .card img { width: 100%; height: 160px; object-fit: cover; display: block; }
 .card-info { padding: 12px; }
 .card h3 { font-size: 1rem; margin-bottom: 0; color: #222; height: 40px; overflow: hidden; }
-.price { font-size: 1.2rem; color: #ff6600; font-weight: bold; margin: 0 0 8px 0; }
+.card-price-container { margin: 8px 0; display: flex; flex-direction: column; gap: 3px; }
+.card-price-old { text-decoration: line-through; color: #999; font-size: 0.9rem; }
+.card-price-new { font-size: 1.1rem; color: #ff6600; font-weight: bold; }
+.card-price { font-size: 1.1rem; color: #ff6600; font-weight: bold; margin: 8px 0; }
 .cart-btn { background: linear-gradient(90deg, #ff6600, #ff9900); color: white; border: none; padding: 8px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
 .empty { background: white; padding: 30px; border-radius: 10px; text-align: center; margin: 30px auto; max-width: 400px; }
 
@@ -195,11 +199,23 @@ h1 { font-size: 1.8rem; margin-bottom: 5px; }
 .featured-card img { width: 100%; height: 120px; object-fit: cover; }
 .featured-card-info { padding: 8px; }
 .featured-card h3 { font-size: 0.9rem; margin-bottom: 0; color: #222; height: 35px; overflow: hidden; }
-.featured-price { font-size: 1rem; color: #ff6600; font-weight: bold; margin: 0 0 5px 0; }
 .featured-cart-btn { background: linear-gradient(90deg, #ff6600, #ff9900); color: white; border: none; padding: 6px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
 
-.discount-badge { position: absolute; top: 5px; right: 5px; background: #ff3300; color: white; padding: 2px 5px; border-radius: 5px; font-size: 0.8rem; }
+/* تعديلات للأسعار والخصومات */
+.discount-badge { position: absolute; top: 10px; right: 10px; background: #ff3300; color: white; padding: 4px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+.time-badge { position: absolute; top: 10px; left: 10px; background: #10b981; color: white; padding: 4px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2); animation: pulse 2s infinite; }
 .section-title { text-align: center; color: white; font-size: 1.4rem; margin: 5px 0 15px; font-weight: bold; }
+
+.price-container { margin: 8px 0; display: flex; flex-direction: column; gap: 3px; }
+.price-old { text-decoration: line-through; color: #999; font-size: 0.9rem; }
+.price-new { font-size: 1.1rem; color: #ff6600; font-weight: bold; }
+.price-saving { font-size: 0.8rem; color: #10b981; font-weight: bold; }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
 
 /* تأثيرات الإضاءة على الحواف */
 .featured-wrapper::before, .most-requested-wrapper::before {
@@ -362,10 +378,11 @@ h1 { font-size: 1.8rem; margin-bottom: 5px; }
   <div class="modal-content" onclick="event.stopPropagation()">
     <div class="modal-header">
       <h2 class="modal-title" id="productTitle"></h2>
+      <button class="close-btn" onclick="closeProductDetails()">&times;</button>
     </div>
     <img id="productImage" style="width:100%; height:auto; border-radius:8px; margin-bottom:15px;" alt="">
     <div class="product-description" id="productDescription"></div>
-    <div class="price" id="productPrice" style="font-size:1.5rem; margin-bottom:20px;"></div>
+    <div id="productPriceDetails" style="margin-bottom:20px;"></div>
     <button class="btn" id="addToCartFromDetails">أضف للعربة</button>
     <button class="btn btn-secondary" onclick="closeProductDetails()">رجوع</button>
   </div>
@@ -637,7 +654,7 @@ const productDetailsOverlay = document.getElementById("productDetailsOverlay");
 const productTitle = document.getElementById("productTitle");
 const productImage = document.getElementById("productImage");
 const productDescription = document.getElementById("productDescription");
-const productPrice = document.getElementById("productPrice");
+const productPriceDetails = document.getElementById("productPriceDetails");
 const addToCartFromDetails = document.getElementById("addToCartFromDetails");
 const toast = document.getElementById("toast");
 const featuredProductsContainer = document.getElementById("featuredProducts");
@@ -653,13 +670,8 @@ let autoScrollInterval;
 
 // دالة لإخفاء شعار البداية
 function hideSplashLogo() {
-  // استخدام CSS animation للإخفاء السلس
   splashLogo.style.animation = 'splashFadeOut 1.5s forwards';
-  
-  // التأكد من الإخفاء التام بعد الانتهاء من الأنيميشن
-  setTimeout(() => {
-    splashLogo.classList.add('hidden');
-  }, 1500);
+  setTimeout(() => splashLogo.classList.add('hidden'), 1500);
 }
 
 // التحقق من بيانات المستخدم
@@ -667,7 +679,6 @@ function checkUserData() {
   const savedUser = localStorage.getItem('kazyoonUser');
   const savedCart = localStorage.getItem('kazyoonCart');
   
-  // إخفاء شعار البداية بعد ثانيتين
   setTimeout(hideSplashLogo, 500);
   
   if (savedUser) {
@@ -675,7 +686,6 @@ function checkUserData() {
     welcomeOverlay.style.display = 'none';
     updateProfileDisplay();
   } else {
-    // تأخير ظهور نافذة الترحيب حتى يختفي الشعار
     setTimeout(() => {
       welcomeOverlay.style.display = 'flex';
       setTimeout(() => welcomeOverlay.style.opacity = '1', 10);
@@ -785,6 +795,16 @@ function logout() {
 function showToast() {
   toast.style.right = '20px';
   setTimeout(() => { toast.style.right = '-300px'; }, 1500);
+}
+
+// حساب المدة المتبقية للعرض
+function calculateRemainingDays(offerEnd) {
+  if (!offerEnd) return null;
+  const endDate = new Date(offerEnd);
+  const now = new Date();
+  const diffTime = endDate - now;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  return diffDays > 0 ? diffDays : 0;
 }
 
 // إضافة منتج للعربة
@@ -959,13 +979,39 @@ function displayFeaturedProducts(products, containerId) {
   }
   container.innerHTML = products.map(p => {
     let discountBadge = p.discount ? `<div class="discount-badge">${p.discount}% خصم</div>` : '';
+    let timeBadge = '';
+    let remainingDays = calculateRemainingDays(p.offerEnd);
+    
+    if (remainingDays !== null && remainingDays > 0) {
+      timeBadge = `<div class="time-badge">${remainingDays} يوم</div>`;
+    } else if (remainingDays === 0) {
+      timeBadge = `<div class="time-badge" style="background:#ef4444;">منتهي</div>`;
+    } else if (p.offerDays) {
+      // إذا لم يكن هناك تاريخ انتهاء، ولكن هناك عدد أيام
+      timeBadge = `<div class="time-badge">${p.offerDays} يوم</div>`;
+    }
+    
+    let priceDisplay = '';
+    if (p.oldPrice && p.oldPrice > p.price) {
+      priceDisplay = `
+        <div class="price-container">
+          <div class="price-old">${p.oldPrice} جنيه</div>
+          <div class="price-new">${p.price} جنيه</div>
+          ${p.saving ? `<div class="price-saving">توفير ${p.saving} جنيه</div>` : ''}
+        </div>
+      `;
+    } else {
+      priceDisplay = `<div class="price-new" style="margin:8px 0;">${p.price} جنيه</div>`;
+    }
+    
     return `
       <div class="featured-card" data-id="${p.id}">
         ${discountBadge}
+        ${timeBadge}
         <img src="${p.img || 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${p.name}">
         <div class="featured-card-info">
           <h3>${p.name}</h3>
-          <div class="featured-price">${p.price} جنيه</div>
+          ${priceDisplay}
           <button class="featured-cart-btn" onclick="addToCart('${p.id}', '${p.name}', ${p.price}, '${p.img || ''}')">أضف للعربة</button>
         </div>
       </div>
@@ -973,7 +1019,7 @@ function displayFeaturedProducts(products, containerId) {
   }).join('');
 }
 
-// عرض المنتجات العادية
+// عرض المنتجات العادية (تم تحديثها)
 function displayProducts(products, containerId) {
   const container = document.getElementById(containerId);
   if (products.length === 0) {
@@ -981,14 +1027,27 @@ function displayProducts(products, containerId) {
     return;
   }
   container.innerHTML = products.map(p => {
-    let discountBadge = p.discount ? `<div class="discount-badge">${p.discount}% خصم</div>` : '';
+    let discountBadge = p.discount && p.oldPrice && p.oldPrice > p.price ? `<div class="discount-badge">${p.discount}% خصم</div>` : '';
+    
+    let priceDisplay = '';
+    if (p.oldPrice && p.oldPrice > p.price) {
+      priceDisplay = `
+        <div class="card-price-container">
+          <div class="card-price-old">${p.oldPrice} جنيه</div>
+          <div class="card-price-new">${p.price} جنيه</div>
+        </div>
+      `;
+    } else {
+      priceDisplay = `<div class="card-price">${p.price} جنيه</div>`;
+    }
+    
     return `
       <div class="card" data-id="${p.id}">
         ${discountBadge}
         <img src="${p.img || 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${p.name}">
         <div class="card-info">
           <h3>${p.name}</h3>
-          <div class="price">${p.price} جنيه</div>
+          ${priceDisplay}
           <button class="cart-btn" onclick="addToCart('${p.id}', '${p.name}', ${p.price}, '${p.img || ''}')">أضف للعربة</button>
         </div>
       </div>
@@ -1001,6 +1060,7 @@ function openProductDetails(product) {
   productTitle.textContent = product.name;
   productImage.src = product.img || 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
   productImage.alt = product.name;
+  
   let description = product.description || 'لا توجد تفاصيل إضافية متاحة.';
   if (description.length > 100) {
     let formattedDesc = '';
@@ -1019,7 +1079,68 @@ function openProductDetails(product) {
   } else {
     productDescription.textContent = description;
   }
-  productPrice.textContent = `${product.price} جنيه`;
+  
+  // عرض معلومات الأسعار والخصومات
+  let priceDetailsHTML = '';
+  if (product.oldPrice && product.oldPrice > product.price) {
+    const discountPercent = product.discount || Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+    const savingAmount = product.saving || (product.oldPrice - product.price);
+    
+    priceDetailsHTML = `
+      <div style="background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:15px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="color:#666;">السعر القديم:</span>
+          <span style="text-decoration:line-through;color:#999;font-size:1.1rem;">${product.oldPrice} جنيه</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="color:#666;">السعر الجديد:</span>
+          <span style="color:#ff6600;font-size:1.5rem;font-weight:bold;">${product.price} جنيه</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="color:#666;">نسبة الخصم:</span>
+          <span style="color:#10b981;font-weight:bold;">${discountPercent}%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:#666;">قيمة التوفير:</span>
+          <span style="color:#10b981;font-weight:bold;">${savingAmount.toFixed(2)} جنيه</span>
+        </div>
+      </div>
+    `;
+    
+    // إذا كان عرض مميز وعنده مدة زمنية
+    if (product.type === 'featured') {
+      const remainingDays = calculateRemainingDays(product.offerEnd);
+      if (remainingDays !== null) {
+        if (remainingDays > 0) {
+          priceDetailsHTML += `
+            <div style="background:#d1fae5;padding:10px;border-radius:8px;margin-bottom:15px;text-align:center;">
+              <span style="color:#065f46;font-weight:bold;">⏳ العرض ينتهي بعد: ${remainingDays} يوم</span>
+            </div>
+          `;
+        } else if (remainingDays === 0) {
+          priceDetailsHTML += `
+            <div style="background:#fee2e2;padding:10px;border-radius:8px;margin-bottom:15px;text-align:center;">
+              <span style="color:#991b1b;font-weight:bold;">⏳ العرض منتهي</span>
+            </div>
+          `;
+        }
+      } else if (product.offerDays) {
+        priceDetailsHTML += `
+          <div style="background:#d1fae5;padding:10px;border-radius:8px;margin-bottom:15px;text-align:center;">
+            <span style="color:#065f46;font-weight:bold;">⏳ مدة العرض: ${product.offerDays} يوم</span>
+          </div>
+        `;
+      }
+    }
+  } else {
+    priceDetailsHTML = `
+      <div style="background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:15px;text-align:center;">
+        <span style="color:#ff6600;font-size:1.8rem;font-weight:bold;">${product.price} جنيه</span>
+      </div>
+    `;
+  }
+  
+  productPriceDetails.innerHTML = priceDetailsHTML;
   addToCartFromDetails.onclick = () => addToCart(product.id, product.name, product.price, product.img);
   productDetailsOverlay.classList.add('active');
 }
@@ -1128,7 +1249,7 @@ categoriesEl.addEventListener('click', e => {
 
 document.addEventListener('click', e => {
   const card = e.target.closest('.card, .featured-card');
-  if (card && !e.target.closest('.cart-btn, .featured-cart-btn')) {
+  if (card && !e.target.closest('.cart-btn, .featured-cart-btn, .price-old, .price-new, .price-saving')) {
     const id = card.dataset.id;
     const product = allProducts.find(p => p.id === id);
     if (product) openProductDetails(product);

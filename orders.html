@@ -77,20 +77,6 @@ tr:hover{background:#2a3c52}
 .stat-label{font-size:0.9rem;color:#9ca3af;margin-top:5px}
 /* Quick Actions */
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-/* Responsive */
-@media(max-width:768px){.form-group{flex-direction:column}input,select,textarea{min-width:100%}.quick-form-group{flex-direction:column}}
-@media(max-width:576px){.batch-actions{flex-direction:column}.quick-actions{flex-direction:column}}
-/* Login */
-#login-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:flex;justify-content:center;align-items:center;z-index:9999}
-#login-form{background:#1a2b3c;padding:30px;border-radius:12px;text-align:center;max-width:350px;width:100%}
-#secret-code{width:100%;padding:12px;border:1px solid #374151;border-radius:8px;margin-bottom:15px;background:#223344;color:#c8d3e6}
-#submit-code{width:100%}
-#error-message{color:#f87171;font-weight:600;margin-top:15px;display:none}
-.hidden{display:none !important}
-/* Loader */
-.loader{text-align:center;padding:20px}
-.spinner{display:inline-block;width:40px;height:40px;border:3px solid #3b82f6;border-radius:50%;border-top-color:transparent;animation:spin 1s linear infinite}
-@keyframes spin{100%{transform:rotate(360deg)}}
 /* Product Actions */
 .product-actions{display:flex;gap:5px;justify-content:center}
 .action-btn{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:all 0.2s}
@@ -102,6 +88,94 @@ tr:hover{background:#2a3c52}
 .view-btn:hover{background:#059669}
 /* Product List Scroll */
 #productsSection { max-height: 600px; overflow-y: auto; }
+/* Login */
+#login-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:flex;justify-content:center;align-items:center;z-index:9999}
+#login-form{background:#1a2b3c;padding:30px;border-radius:12px;text-align:center;max-width:350px;width:100%}
+#secret-code{width:100%;padding:12px;border:1px solid #374151;border-radius:8px;margin-bottom:15px;background:#223344;color:#c8d3e6}
+#submit-code{width:100%}
+#error-message{color:#f87171;font-weight:600;margin-top:15px;display:none}
+.hidden{display:none !important}
+/* Loader */
+.loader{text-align:center;padding:20px}
+.spinner{display:inline-block;width:40px;height:40px;border:3px solid #3b82f6;border-radius:50%;border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+/* Responsive Design with Media Queries */
+
+/* For small screens (mobile phones: max-width 576px) */
+@media (max-width: 576px) {
+  body { padding: 10px; }
+  .container { max-width: 100%; border-radius: 8px; }
+  header { padding: 15px; }
+  h1 { font-size: 1.5rem; }
+  .dashboard-content { padding: 15px; }
+  .section { padding: 15px; border-radius: 8px; }
+  .form-group { flex-direction: column; gap: 5px; }
+  input, select, textarea { min-width: 100%; padding: 8px 10px; font-size: 0.9rem; }
+  textarea { min-height: 80px; }
+  button { padding: 8px 15px; font-size: 0.9rem; }
+  .stats-container { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .stat-card { padding: 10px; }
+  .stat-number { font-size: 1.5rem; }
+  .stat-label { font-size: 0.8rem; }
+  .search-container { margin-bottom: 15px; }
+  #searchInput { padding: 10px 40px 10px 10px; font-size: 0.9rem; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 8px; }
+  .preview { width: 50px; height: 50px; }
+  .product-actions { gap: 3px; }
+  .action-btn { width: 28px; height: 28px; font-size: 0.8rem; }
+  #productsSection { max-height: none; overflow-y: visible; } /* Allow natural scroll on mobile */
+  .batch-actions, .quick-actions { flex-direction: column; }
+  .field-group { flex-direction: column; gap: 5px; }
+  .checkbox-container { flex-direction: column; align-items: flex-start; }
+  #login-form { padding: 20px; max-width: 90%; }
+  #previewModal div { padding: 20px; max-width: 90%; }
+  #confirmModal div { padding: 20px; max-width: 90%; }
+}
+
+/* For medium screens (tablets: 577px to 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+  body { padding: 15px; }
+  .container { max-width: 100%; }
+  header { padding: 20px; }
+  h1 { font-size: 1.8rem; }
+  .dashboard-content { padding: 20px; }
+  .section { padding: 20px; }
+  .form-group { flex-direction: column; }
+  input, select, textarea { min-width: 100%; }
+  button { padding: 9px 18px; }
+  .stats-container { grid-template-columns: repeat(2, 1fr); }
+  table { font-size: 0.85rem; }
+  th, td { padding: 9px; }
+  .preview { width: 60px; height: 60px; }
+  .product-actions { gap: 4px; }
+  .action-btn { width: 30px; height: 30px; }
+  .batch-actions { flex-wrap: wrap; }
+  .quick-actions { flex-wrap: wrap; }
+  #login-form { padding: 25px; max-width: 80%; }
+}
+
+/* For large screens (laptops/desktops: 769px to 992px) */
+@media (min-width: 769px) and (max-width: 992px) {
+  .container { max-width: 90%; }
+  .form-group { flex-wrap: wrap; }
+  input, select, textarea { min-width: 45%; }
+  .stats-container { grid-template-columns: repeat(3, 1fr); }
+  table { font-size: 0.9rem; }
+}
+
+/* For extra large screens (above 992px) - already handled in base styles */
+
+/* Additional responsive adjustments for tables on small screens */
+@media (max-width: 768px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+  thead { display: none; } /* Hide headers on very small screens */
+  tr { display: block; margin-bottom: 10px; border: 1px solid #2a3c52; border-radius: 8px; padding: 10px; background: #1a2b3c; }
+  td { display: block; text-align: right; padding: 5px 0; border: none; }
+  td:before { content: attr(data-label); float: right; font-weight: bold; margin-left: 10px; color: #93c5fd; }
+  td:first-child { font-weight: bold; font-size: 1rem; }
+  .checkbox-cell { display: none; } /* Hide checkboxes if not needed */
+}
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -118,7 +192,6 @@ tr:hover{background:#2a3c52}
     <h1>كازيون أونلاين - لوحة التحكم</h1>
     <p>إدارة المنتجات بسرعة وكفاءة</p>
   </header>
- 
   <div class="dashboard-content">
     <!-- الإحصائيات -->
     <div class="stats-container">
@@ -243,17 +316,17 @@ tr:hover{background:#2a3c52}
           </select>
         </div>
       </div>
-     
+    
       <div id="loading" class="loader">
         <div class="spinner"></div>
         <p>جاري تحميل المنتجات...</p>
       </div>
-     
+    
       <div id="noProducts" style="text-align:center;padding:30px;display:none">
         <h3>😔 لا توجد منتجات</h3>
         <p>ابدأ بإضافة أول منتج!</p>
       </div>
-     
+    
       <table id="productsTable" style="display:none">
         <thead>
           <tr>
@@ -268,7 +341,7 @@ tr:hover{background:#2a3c52}
         </thead>
         <tbody id="prodTableBody"></tbody>
       </table>
-     
+    
       <div id="searchResults" style="margin-top:20px;display:none">
         <div style="background:#1a2b3c;padding:15px;border-radius:8px;border:1px solid #3b82f6">
           <h3 style="color:#60a5fa;margin-bottom:10px">نتائج البحث:</h3>
@@ -276,7 +349,7 @@ tr:hover{background:#2a3c52}
         </div>
       </div>
     </div>
-   
+  
     <div style="text-align:center">
       <a href="index.html" class="site-link" target="_blank">🌐 عرض الموقع الرئيسي</a>
     </div>
@@ -393,7 +466,6 @@ function hideConfirm() {
 function showPreview(product) {
   document.getElementById('previewTitle').textContent = product.name;
   document.getElementById('previewImage').src = product.img || 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=500&q=80';
- 
   const details = document.getElementById('previewDetails');
   details.innerHTML = `
     <div style="background:#223344;padding:15px;border-radius:8px;margin-bottom:10px">
@@ -423,7 +495,6 @@ function getTypeText(type) {
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimeout);
   searchTimeout = setTimeout(searchProducts, 300);
- 
   if (searchInput.value.trim()) {
     clearSearchBtn.style.display = 'flex';
   } else {
@@ -437,7 +508,6 @@ clearSearchBtn.addEventListener('click', () => {
 });
 function searchProducts() {
   const query = searchInput.value.trim().toLowerCase();
- 
   if (!query) {
     searchResultsDiv.style.display = 'none';
     if (Object.keys(allProducts).length > 0) {
@@ -446,7 +516,6 @@ function searchProducts() {
     }
     return;
   }
- 
   const results = [];
   Object.keys(allProducts).forEach(key => {
     const product = allProducts[key];
@@ -458,7 +527,6 @@ function searchProducts() {
       results.push({ key, ...product });
     }
   });
- 
   if (results.length > 0) {
     searchResultsList.innerHTML = '';
     results.forEach((product, index) => {
@@ -508,7 +576,6 @@ function updateStats() {
   const featured = products.filter(p => p.type === 'featured').length;
   const mostRequested = products.filter(p => p.type === 'most_requested').length;
   const normal = products.filter(p => p.type === 'normal').length;
- 
   totalProductsSpan.textContent = total;
   featuredProductsSpan.textContent = featured;
   mostRequestedSpan.textContent = mostRequested;
@@ -516,44 +583,38 @@ function updateStats() {
 }
 function renderProducts() {
   let products = Object.keys(allProducts).map(key => ({ key, ...allProducts[key] }));
- 
   // تطبيق الفلاتر
   if (currentFilterType !== 'all') {
     products = products.filter(p => p.type === currentFilterType);
   }
- 
   if (currentFilterCategory !== 'all') {
     products = products.filter(p => p.category === currentFilterCategory);
   }
- 
   filteredProducts = products;
- 
   if (products.length === 0) {
     productsTable.style.display = 'none';
     noProductsDiv.style.display = 'block';
     searchResultsDiv.style.display = 'none';
     return;
   }
- 
   productsTable.style.display = 'table';
   noProductsDiv.style.display = 'none';
   searchResultsDiv.style.display = 'none';
- 
   prodTableBody.innerHTML = '';
   products.forEach((product, index) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${index + 1}</td>
-      <td>
+      <td data-label="#">${index + 1}</td>
+      <td data-label="🖼️">
         <img src="${product.img || 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=100&q=80'}"
              width="50" height="50"
              style="border-radius:6px;object-fit:cover;cursor:pointer"
              onclick="showPreview(${JSON.stringify(product).replace(/"/g, '&quot;')})"
              title="انقر للمعاينة">
       </td>
-      <td><strong>${product.name || '---'}</strong></td>
-      <td>${product.category || '---'}</td>
-      <td>
+      <td data-label="الاسم"><strong>${product.name || '---'}</strong></td>
+      <td data-label="القسم">${product.category || '---'}</td>
+      <td data-label="💰 السعر">
         ${product.oldPrice && product.oldPrice > product.price ?
           `<div class="price-info">
             <span class="old-price">${product.oldPrice}ج</span>
@@ -563,13 +624,13 @@ function renderProducts() {
           `<span class="new-price">${product.price} جنيه</span>`
         }
       </td>
-      <td>
+      <td data-label="النوع">
         <span class="badge ${product.type === 'featured' ? 'badge-featured' :
                            product.type === 'most_requested' ? 'badge-most' : 'badge-normal'}">
           ${getTypeText(product.type)}
         </span>
       </td>
-      <td class="product-actions">
+      <td data-label="⚙️" class="product-actions">
         <button class="action-btn edit-btn" onclick="editProduct('${product.key}')" title="تعديل">✏️</button>
         <button class="action-btn delete-btn" onclick="deleteProduct('${product.key}')" title="حذف">🗑️</button>
         <button class="action-btn view-btn" onclick="showPreview(${JSON.stringify(product).replace(/"/g, '&quot;')})" title="معاينة">👁️</button>
@@ -667,7 +728,6 @@ function compressImageToDataURL(file, maxWidth = 800, quality = 0.7) {
 window.editProduct = function (key) {
   const product = allProducts[key];
   if (!product) return;
- 
   document.getElementById('pName').value = product.name || '';
   document.getElementById('pPrice').value = product.price || '';
   document.getElementById('pOldPrice').value = product.oldPrice || '';
@@ -679,7 +739,6 @@ window.editProduct = function (key) {
   pDiscount.value = product.discount || '';
   pSaving.value = product.saving || '';
   pOfferDays.value = product.offerDays || '';
- 
   if (product.offerStart || product.offerEnd) {
     enableDatesCheckbox.checked = true;
     dateFields.style.display = 'block';
@@ -691,19 +750,15 @@ window.editProduct = function (key) {
     pOfferStart.value = '';
     pOfferEnd.value = '';
   }
- 
   editKeyInput.value = key;
   if (product.img && product.img !== 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=100&q=80') {
     preview.src = product.img; preview.style.display = 'block'; currentImageData = product.img;
   } else { preview.style.display = 'none'; currentImageData = null; }
- 
   addBtn.style.display = 'none';
   updateBtn.style.display = 'inline-block';
   cancelBtn.style.display = 'inline-block';
- 
   // التمرير إلى النموذج
   document.querySelector('.section').scrollIntoView({ behavior: 'smooth' });
- 
   showMessage('يمكنك الآن تعديل المنتج', 'info');
 };
 window.cancelEdit = function () {
@@ -737,35 +792,31 @@ function clearForm() {
 async function updateProduct() {
   const key = editKeyInput.value;
   if (!key) { showMessage('لا يوجد منتج للتعديل', 'error'); return; }
- 
   const name = document.getElementById('pName').value.trim();
   const price = document.getElementById('pPrice').value.trim();
   const oldPrice = document.getElementById('pOldPrice').value.trim();
   const category = document.getElementById('pCategory').value;
   const description = document.getElementById('pDescription').value.trim();
   const productType = typeSelect.value;
- 
   if (!name || !price || !category || !productType) {
     showMessage('بيانات ناقصة', 'error');
     return;
   }
- 
   if (oldPrice && parseFloat(oldPrice) <= parseFloat(price)) {
     showMessage('السعر القديم غير صحيح', 'error');
     return;
   }
- 
   let discount = null, saving = null, offerStart = null, offerEnd = null, offerDays = null;
   if (productType === 'featured') {
     discount = pDiscount.value.trim() || '0';
     saving = pSaving.value.trim() || '0';
     offerDays = pOfferDays.value;
-   
+  
     if (!offerDays || isNaN(offerDays) || offerDays < 1) {
       showMessage('عدد أيام العرض مطلوب للعروض المميزة', 'error');
       return;
     }
-   
+  
     if (enableDatesCheckbox.checked) {
       offerStart = pOfferStart.value;
       offerEnd = pOfferEnd.value;
@@ -774,20 +825,18 @@ async function updateProduct() {
         return;
       }
     }
-   
+  
     if (!discount || isNaN(discount) || discount < 0 || discount > 100) {
       showMessage('نسبة الخصم غير صحيحة', 'error');
       return;
     }
-   
+  
     discount = Number(discount);
     saving = Number(saving);
     offerDays = Number(offerDays);
   }
- 
   updateBtn.disabled = true;
   updateBtn.textContent = 'جاري التحديث...';
- 
   try {
     const updateData = {
       name,
@@ -803,15 +852,15 @@ async function updateProduct() {
       offerDays,
       updatedAt: Date.now()
     };
-   
+  
     if (currentImageData && currentImageData.startsWith('data:image')) {
       updateData.img = currentImageData;
     }
-   
+  
     await update(ref(db, 'products/' + key), updateData);
     showMessage('✅ تم تحديث المنتج بنجاح');
     cancelEdit();
-   
+  
   } catch (err) {
     console.error(err);
     showMessage('خطأ في التحديث', 'error');
@@ -828,28 +877,25 @@ addBtn.addEventListener('click', async () => {
   const description = document.getElementById('pDescription').value.trim();
   const productType = typeSelect.value;
   const file = fileInput.files[0];
- 
   if (!name || !price || !category || !productType) {
     showMessage('بيانات ناقصة', 'error');
     return;
   }
- 
   if (oldPrice && parseFloat(oldPrice) <= parseFloat(price)) {
     showMessage('السعر القديم غير صحيح', 'error');
     return;
   }
- 
   let discount = null, saving = null, offerStart = null, offerEnd = null, offerDays = null;
   if (productType === 'featured') {
     discount = pDiscount.value.trim() || '0';
     saving = pSaving.value.trim() || '0';
     offerDays = pOfferDays.value;
-   
+  
     if (!offerDays || isNaN(offerDays) || offerDays < 1) {
       showMessage('عدد أيام العرض مطلوب للعروض المميزة', 'error');
       return;
     }
-   
+  
     if (enableDatesCheckbox.checked) {
       offerStart = pOfferStart.value;
       offerEnd = pOfferEnd.value;
@@ -858,26 +904,24 @@ addBtn.addEventListener('click', async () => {
         return;
       }
     }
-   
+  
     if (!discount || isNaN(discount) || discount < 0 || discount > 100) {
       showMessage('نسبة الخصم غير صحيحة', 'error');
       return;
     }
-   
+  
     discount = Number(discount);
     saving = Number(saving);
     offerDays = Number(offerDays);
   }
- 
   addBtn.disabled = true;
   addBtn.textContent = 'جاري الإضافة...';
- 
   try {
     let imgDataUrl = 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=500&q=80';
     if (file) {
       imgDataUrl = await compressImageToDataURL(file);
     }
-   
+  
     const newRef = push(ref(db, 'products'));
     const productData = {
       name,
@@ -894,11 +938,11 @@ addBtn.addEventListener('click', async () => {
       img: imgDataUrl,
       createdAt: Date.now()
     };
-   
+  
     await set(newRef, productData);
     showMessage('✅ تمت إضافة المنتج بنجاح');
     clearForm();
-   
+  
   } catch (err) {
     console.error(err);
     showMessage('خطأ في الإضافة', 'error');
